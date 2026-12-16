@@ -1,95 +1,60 @@
+
 /* ==========================================
    VIXIOT AI CHATBOT
 ========================================== */
 
-const chatToggle = document.getElementById(
-    "vixiot-chat-toggle"
-);
+const chatToggle = document.getElementById("vixiot-chat-toggle");
+const chatWindow = document.getElementById("vixiot-chat-window");
+const chatClose = document.getElementById("vixiot-chat-close");
+const chatInput = document.getElementById("vixiot-chat-input");
+const chatSend = document.getElementById("vixiot-chat-send");
+const chatMessages = document.getElementById("vixiot-chat-messages");
 
-const chatWindow = document.getElementById(
-    "vixiot-chat-window"
-);
-
-const chatClose = document.getElementById(
-    "vixiot-chat-close"
-);
-
-const chatInput = document.getElementById(
-    "vixiot-chat-input"
-);
-
-const chatSend = document.getElementById(
-    "vixiot-chat-send"
-);
-
-const chatMessages = document.getElementById(
-    "vixiot-chat-messages"
-);
-
-
-// Replace this with your actual backend URL
+// AZURE BACKEND URL
 const BACKEND_URL =
-    "https://vixiot-ai-backend.onrender.com/chat";
-
+    "https://vixiot-chatbot-api-unique-b2h5cze7hshpffas.centralindia-01.azurewebsites.net/chat";
 
 /* OPEN CHAT */
 
 chatToggle.addEventListener("click", () => {
-
     chatWindow.style.display = "flex";
-
     chatInput.focus();
-
 });
-
 
 /* CLOSE CHAT */
 
 chatClose.addEventListener("click", () => {
-
     chatWindow.style.display = "none";
-
 });
-
 
 /* SEND MESSAGE */
 
 chatSend.addEventListener("click", sendMessage);
 
-
 chatInput.addEventListener("keydown", (event) => {
-
     if (event.key === "Enter") {
-
         sendMessage();
-
     }
-
 });
-
 
 /* DISPLAY MESSAGE */
 
 function addMessage(text, type) {
-
     const message = document.createElement("div");
 
     message.className =
         type === "user"
-        ? "vixiot-user-message"
-        : "vixiot-bot-message";
+            ? "vixiot-user-message"
+            : "vixiot-bot-message";
 
     message.textContent = text;
 
     chatMessages.appendChild(message);
 
-    chatMessages.scrollTop =
-        chatMessages.scrollHeight;
-
+    chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-
-/* SEND TO BACKEND */
+/* SEND TO AZURE BACKEND */
 
 async function sendMessage() {
 
@@ -98,65 +63,48 @@ async function sendMessage() {
     if (!question) return;
 
     if (question.length > 2000) {
-
         addMessage(
             "Please keep your question under 2,000 characters.",
             "bot"
         );
-
         return;
-
     }
-
 
     addMessage(question, "user");
 
     chatInput.value = "";
-
     chatSend.disabled = true;
 
+    const loadingMessage = document.createElement("div");
 
-    const loadingMessage =
-        document.createElement("div");
-
-    loadingMessage.className =
-        "vixiot-bot-message";
-
-    loadingMessage.textContent =
-        "Thinking...";
+    loadingMessage.className = "vixiot-bot-message";
+    loadingMessage.textContent = "Thinking...";
 
     chatMessages.appendChild(loadingMessage);
 
-
     try {
 
-        const response = await fetch(
-            BACKEND_URL,
-            {
-                method: "POST",
+        const response = await fetch(BACKEND_URL, {
+            method: "POST",
 
-                headers: {
-                    "Content-Type": "application/json"
-                },
+            headers: {
+                "Content-Type": "application/json"
+            },
 
-                body: JSON.stringify({
-                    message: question
-                })
-            }
-        );
-
+            body: JSON.stringify({
+                message: question
+            })
+        });
 
         if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
 
             throw new Error(
-                "Backend request failed"
+                errorData.detail || `HTTP Error: ${response.status}`
             );
-
         }
 
-
         const data = await response.json();
-
 
         loadingMessage.remove();
 
@@ -165,25 +113,21 @@ async function sendMessage() {
             "bot"
         );
 
-
     } catch (error) {
 
         loadingMessage.remove();
+
+        console.error("VIXIOT Chatbot Error:", error);
 
         addMessage(
             "Sorry, our AI assistant is temporarily unavailable. Please try again later.",
             "bot"
         );
 
-        console.error(error);
-
-
     } finally {
 
         chatSend.disabled = false;
-
         chatInput.focus();
 
     }
-
 }
