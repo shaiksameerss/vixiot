@@ -1,189 +1,94 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIXIOT - Smart IoT Home Automation</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="chatbot.css">
+<meta charset="utf-8">
+<title>VIXIOT smart switches and fan controllers</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Wi-Fi smart switches and fan controllers for Indian homes. Control lights and fans by phone, timer or voice. Plan your rooms and order on WhatsApp.">
+<link rel="canonical" href="https://vixiot.com/">
+<meta property="og:title" content="VIXIOT smart switches and fan controllers">
+<meta property="og:description" content="Wi-Fi smart switches and fan controllers for Indian homes.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://vixiot.com/">
+<meta name="theme-color" content="#0b3f9c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="chatbot.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"VIXIOT","url":"https://vixiot.com/","description":"Wi-Fi smart switches and fan controllers for Indian homes."}</script>
 </head>
 <body>
-<header>
-<nav>
-<h2>VIXIOT</h2>
-<ul>
-<li><a href="#about">About</a></li>
-<li><a href="#products">Products</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-</nav>
-<section class="hero">
-<h1>Smart Home Automation</h1>
-<p>Control your home from anywhere.</p>
-<a href="#products" class="btn">View Products</a>
-</section>
-</header>
+<a class="skip" href="#products">Skip to products</a>
+<header class="top"><div class="in">
+  <a class="logo" href="#home">VIXIOT</a>
+  <nav aria-label="Main"><a href="#products">Products</a><a href="#planner">Room planner</a><a href="#savings">Savings</a><a href="#help">Help</a><a href="#contact">Contact</a></nav>
+  <button class="cartbtn" id="cartOpen">Cart <b id="cartCount">0</b></button>
+</div></header>
 
-<section id="about" class="container">
-<h2>About Us</h2>
-<p>VIXIOT builds reliable IoT smart switches with remote control, automation and voice assistant support.</p>
-</section>
+<main>
+<section class="hero" id="home"><div class="in">
+  <div class="say"><h1>Smart switches for the home you already have</h1>
+    <p>Run your lights and fans by phone, timer or voice. Try the switch: it works.</p>
+    <div class="acts"><a class="btn" href="#products">Shop products</a><a class="btn line" href="#planner">Plan my rooms</a></div></div>
+  <div class="demo">
+    <svg id="room" viewBox="0 0 900 500" role="img" aria-label="Living room with a light, fan, floor lamp and TV that follow the switch">
+      <rect width="900" height="500" class="wall"/><path class="glow g1" d="M390 0h120l230 420H160z"/>
+      <rect y="420" width="900" height="80" class="floor"/><rect y="414" width="900" height="8" fill="#082d73"/>
+      <rect x="70" y="90" width="180" height="190" fill="#e9f0ff"/><rect x="80" y="100" width="160" height="170" fill="#061f55"/><circle cx="198" cy="140" r="17" fill="#fff4cf"/><path d="M80 270v-45h22v-25h26v35h24v-55h30v40h26v-22h32v72z" fill="#04153c"/><path d="M160 100v170M80 185h160" stroke="#e9f0ff" stroke-width="5"/>
+      <path d="M52 78h40c4 90-6 150-30 220H52zM268 78h-40c-4 90 6 150 30 220h10z" fill="#ff6a45"/>
+      <path d="M450 0v70" stroke="#e9f0ff" stroke-width="5"/><path class="bulb1" d="M408 104a42 42 0 0 1 84 0z"/><ellipse class="lit1" cx="450" cy="105" rx="42" ry="8"/>
+      <path d="M660 0v52" stroke="#e9f0ff" stroke-width="6"/><g class="fan"><ellipse cx="600" cy="66" rx="62" ry="9"/><ellipse cx="720" cy="66" rx="62" ry="9"/><ellipse cx="660" cy="74" rx="30" ry="7"/></g><rect x="638" y="50" width="44" height="24" rx="9" fill="#fff"/>
+      <circle class="glow g3" cx="345" cy="245" r="105"/><path d="M345 262v150M318 414h54" stroke="#e9f0ff" stroke-width="6"/><path class="shade" d="M322 205h46l18 58h-82z"/>
+      <rect x="590" y="190" width="240" height="140" rx="6" fill="#04102b"/><rect class="tv" x="598" y="198" width="224" height="124" rx="3"/><path class="tvart" d="M598 322l64-66 44 40 40-52 76 78z"/>
+      <rect x="560" y="372" width="300" height="46" rx="4" fill="#c9793f"/><path d="M710 372v46" stroke="#8f4f22" stroke-width="3"/>
+      <path d="M60 345q0-28 28-28h170q28 0 28 28v45H60z" fill="#ff6a45"/><rect x="44" y="352" width="258" height="58" rx="16" fill="#e14f2b"/><path d="M173 352v34" stroke="#b93c1c" stroke-width="3"/><path d="M66 410v14M280 410v14" stroke="#04102b" stroke-width="8"/>
+    </svg>
+    <div class="panel" id="panel" aria-label="Demo switch"></div>
+  </div>
+</div></section>
 
-<section id="products" class="container">
-    <h2>Our Smart Products</h2>
+<section class="facts"><div class="in"><p><b>Remote control</b>Switch things on or off when you are out.</p><p><b>Voice</b>Works with Alexa and Google Assistant.</p><p><b>Timers</b>Automate lights and fans around your day.</p><p><b>Made for Indian homes</b>One, two and four channels, and fan speed.</p></div></section>
 
-    <div class="grid">
+<section class="band" id="products"><div class="in">
+  <div class="head"><h2>Products</h2><div class="tools"><input type="search" id="q" placeholder="Search products" aria-label="Search products"><div class="chips" role="group" aria-label="Filter"><button data-f="all" aria-pressed="true">All</button><button data-f="switch" aria-pressed="false">Switches</button><button data-f="fan" aria-pressed="false">Fans</button></div></div></div>
+  <div class="grid" id="list"></div>
+  <p id="none" hidden>No product matches that. Try "switch" or "fan".</p>
+</div></section>
 
-        <div class="card">
-            <img src="images/1-switch.jpg" alt="1 Channel Smart Switch">
-            <h3>1 Switch</h3>
-            <p>Wi-Fi Smart Switch Module</p>
-            <a href="#contact" class="product-btn">Enquire Now</a>
-        </div>
+<section class="band blue" id="planner"><div class="in">
+  <h2>Tell us your rooms, get your list</h2><p>Enter the light points and fans in each room. The planner picks the fewest modules that cover them, so a channel may be spare.</p>
+  <div class="plan"><div><div id="rooms"></div><button class="btn line" id="addRoom">Add a room</button></div><div class="result" aria-live="polite"><h3>You need</h3><ul id="need"></ul><button class="btn" id="planAdd">Add all to cart</button></div></div>
+</div></section>
 
-        <div class="card">
-            <img src="images/2-switch.jpg" alt="2 Channel Smart Switch">
-            <h3>2 Switch</h3>
-            <p>Dual Channel Wi-Fi Smart Switch</p>
-            <a href="#contact" class="product-btn">Enquire Now</a>
-        </div>
+<section class="band" id="savings"><div class="in split">
+  <div><h2>See what switching off saves</h2><p>Most waste is a light or fan left running in an empty room. Set your own numbers.</p></div>
+  <form class="calc" id="calc"><label>Watts left running<input id="cw" type="number" min="0" max="5000" value="75"></label><label>Hours saved a day<input id="ch" type="number" min="0" max="24" step="0.5" value="3"></label><label>₹ per unit<input id="cr" type="number" min="0" step="0.1" value="8"></label><p class="big" id="cout"></p><small id="cyear"></small></form>
+</div></section>
 
-        <div class="card">
-            <img src="images/4-switch.jpg" alt="4 Channel Smart Switch">
-            <h3>4 Switch</h3>
-            <p>4 Channel Smart Wi-Fi Switch Module</p>
-            <a href="#contact" class="product-btn">Enquire Now</a>
-        </div>
+<section class="band tint" id="help"><div class="in split">
+  <div><h2>Before you order</h2><p>Switchboards carry 230 V. Have a licensed electrician fit your module with the main supply off.</p></div>
+  <div class="faq">
+    <details open><summary>Which module do I need?</summary><p>Count the lights or appliances on one board. That is your number of channels. Ceiling fans that need speed control take a Fan Controller. The room planner does this for you.</p></details>
+    <details><summary>Will it fit my switchboard?</summary><p>Boards differ in depth and wiring. Send us a clear photo of the open board, taken by your electrician with the power off, and we can check before you order.</p></details>
+    <details><summary>What Wi-Fi do I need?</summary><p>A working home Wi-Fi signal at the switchboard. If your phone struggles to connect there, a smart switch will too.</p></details>
+    <details><summary>How do I pay?</summary><p>Build your cart and send it on WhatsApp. We confirm stock, delivery and payment with you there.</p></details>
+  </div>
+</div></section>
 
-        <div class="card">
-            <img src="images/fan-controller.jpg" alt="Smart Fan Controller">
-            <h3>Fan Controller</h3>
-            <p>Smart Wi-Fi Fan Speed Controller</p>
-            <a href="#contact" class="product-btn">Enquire Now</a>
-        </div>
+<section class="band blue" id="contact"><div class="in split">
+  <div><h2>Talk to us</h2><p>Ask about a product, a full-home setup or a bulk order for a building or shop.</p><p id="direct"></p></div>
+  <form class="card" id="enq"><label>Name<input id="en" name="name" autocomplete="name" required></label><label>Mobile number<input id="ep" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required></label><label>What is it about?<select id="et" name="topic"><option>Product question</option><option>Full-home setup</option><option>Bulk or dealer order</option><option>Support</option></select></label><label>Message<textarea id="em" name="msg" rows="4" required></textarea></label><p class="err" role="alert"></p><button class="btn">Prepare enquiry</button></form>
+</div></section>
+</main>
 
-    </div>
-</section>
+<footer><div class="in"><span class="logo">VIXIOT</span><nav aria-label="Footer"><a href="#products">Products</a><a href="#planner">Room planner</a><a href="#help">Help</a><a href="privacy.html">Privacy</a></nav><small>© 2026 VIXIOT. All rights reserved.</small></div></footer>
 
-<section class="container">
-<h2>Why Choose VIXIOT?</h2>
-<ul>
-<li>Remote Control</li>
-<li>Alexa & Google Assistant</li>
-<li>Energy Efficient</li>
-<li>Made for Indian Homes</li>
-</ul>
-</section>
+<dialog id="cart" class="drawer" aria-labelledby="ct"><div class="dh"><h2 id="ct">Your cart</h2><button class="x" data-close aria-label="Close cart">Close</button></div><div id="cartBody"></div></dialog>
+<dialog id="item" aria-label="Product details"><div id="itemBody"></div></dialog>
+<dialog id="send" aria-labelledby="st"><div class="dh"><h2 id="st">Ready to send</h2><button class="x" data-close>Close</button></div><pre id="msgText"></pre><p id="sendNote"></p><div class="acts" id="sendActs"></div></dialog>
+<div id="toast" role="status"></div>
 
-<section id="contact" class="container">
-<h2>Get in Touch</h2>
-<form action="https://formsubmit.co/info@vixiot.com" method="POST">
-<input type="text" name="name" placeholder="Name" required>
-<input type="email" name="email" placeholder="Email" required>
-<input type="tel" name="phone" placeholder="Phone">
-<textarea name="message" placeholder="Message"></textarea>
-<button type="submit">Send Enquiry</button>
-</form>
-</section>
+<button id="vixiot-chat-toggle" aria-label="Open VIXIOT AI assistant"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11h-9l-5 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+<div id="vixiot-chat-window" role="dialog" aria-label="VIXIOT assistant"><div class="ch"><div><b>VIXIOT assistant</b><small>AI answers, may be wrong</small></div><button id="vixiot-chat-close">Close</button></div><div id="vixiot-chat-messages" aria-live="polite"><div class="vixiot-bot-message">Hi, welcome to VIXIOT. Ask me about smart switches, fan controllers or automation.</div></div><div class="ci"><input id="vixiot-chat-input" placeholder="Ask about smart switches" aria-label="Your question" maxlength="2000"><button id="vixiot-chat-send">Send</button></div></div>
 
-<a class="whatsapp" href="https://wa.me/919999999999" target="_blank">WhatsApp</a>
-
-<footer>
-<p>© 2026 VIXIOT. All Rights Reserved.</p>
-</footer>
-
-<script src="script.js"></script>
-<!-- ==================================
-     VIXIOT AI CHATBOT
-================================== -->
-
-<div id="vixiot-chatbot">
-
-    <!-- Floating Button -->
-
-    <button
-        id="vixiot-chat-toggle"
-        aria-label="Open VIXIOT AI Assistant">
-
-        💬
-
-    </button>
-
-
-    <!-- Chat Window -->
-
-    <div id="vixiot-chat-window">
-
-        <!-- Header -->
-
-        <div id="vixiot-chat-header">
-
-            <div>
-
-                <strong>
-                    VIXIOT Smart Assistant
-                </strong>
-
-                <small>
-                    Smart Home Product Support
-                </small>
-
-            </div>
-
-            <button
-                id="vixiot-chat-close"
-                aria-label="Close chatbot">
-
-                ×
-
-            </button>
-
-        </div>
-
-
-        <!-- Chat Messages -->
-
-        <div id="vixiot-chat-messages">
-
-            <div class="vixiot-bot-message">
-
-                Hi! 👋 Welcome to VIXIOT.
-
-                I can help you explore smart switches,
-                automation and product features.
-
-                What would you like to know?
-
-            </div>
-
-        </div>
-
-
-        <!-- Input -->
-
-        <div id="vixiot-chat-input-area">
-
-            <input
-                id="vixiot-chat-input"
-                type="text"
-                maxlength="2000"
-                placeholder="Ask about smart switches..."
-                aria-label="Enter your question">
-
-            <button
-                id="vixiot-chat-send">
-
-                Send
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<script src="chatbot.js"></script>
-</body>
-</html>
+<script src="products.js"></script><script src="script.js"></script><script src="chatbot.js"></script>
+</body></html>
