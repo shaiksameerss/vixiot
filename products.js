@@ -2,7 +2,7 @@
    VIXIOT SHOP SETTINGS. This is the only file you need to edit.
    ========================================================== */
 const SHOP = {
-  whatsapp: "919603218622",   // your number with 91 in front, digits only
+  whatsapp: "919395199029",   // your number with 91 in front, digits only
   email: "",      // e.g. "sales@vixiot.com"
   payLink: ""     // optional Razorpay or other payment page link
 };
